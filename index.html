@@ -27,19 +27,21 @@
 <a class="atla" href="#icerik">İçeriğe geç</a>
 
 <svg width="0" height="0" class="gizli" aria-hidden="true">
-  <symbol id="lv" viewBox="80 76 780 636">
+  <symbol id="lv-harf" viewBox="80 76 780 636">
     <path d="M90 116 240 86Q253 83 253 97L256 600C256 660 268 690 298 697H95C122 690 130 660 130 600L127 176C126 142 116 122 90 116Z"/>
     <path d="M288 291 438 265Q453 262 453 277V575C453 612 412 622 412 655 412 678 434 689 460 689 560 689 641 540 647 389 634 380 622 379 604 385L655 318C662 520 590 701 430 701 352 701 326 645 326 565V350C326 320 314 298 288 291Z"/>
     <circle cx="584" cy="318" r="70"/><circle cx="725" cy="642" r="55"/>
+  </symbol>
+  <symbol id="lv-yazi" viewBox="80 76 780 636">
     <path id="yay" d="M588 156A177 177 0 0 1 812 398" fill="none"/>
     <text font-family="Montserrat,Futura,sans-serif" font-weight="700" font-size="51" letter-spacing="13.5"><textPath href="#yay">GENÇLİK</textPath></text>
   </symbol>
+  <symbol id="lv" viewBox="0 0 780 636"><use href="#lv-harf" width="780" height="636"/><use href="#lv-yazi" width="780" height="636"/></symbol>
 </svg>
 
 <header class="ust">
   <a href="#ust" class="logo" aria-label="LİVA Gençlik, başa dön"><svg><use href="#lv"/></svg></a>
   <nav id="menu" aria-label="Ana menü">
-    <a href="#neler">Ne yapıyoruz</a>
     <a href="#etkinlikler">Etkinlikler</a>
     <a href="#biz">Biz kimiz</a>
     <a href="#sorular">Sorular</a>
@@ -50,20 +52,19 @@
 
 <main id="icerik">
 
-<section class="acilis" id="ust">
-  <div class="yazi">
-    <h1>Kendini keşfet. Çevreni genişlet. Geleceği tasarla.</h1>
-    <p>LİVA, Antalya’daki gençleri farklı alanlardan öncü isimlerle buluşturan bir gençlik platformu.</p>
-    <p class="eylem"><a href="#katil" class="dugme buyuk">Bize katıl</a><a href="#etkinlikler" class="baglanti">Etkinlikleri gör</a></p>
-  </div>
-  <div class="cizim" aria-hidden="true"><svg viewBox="0 0 780 636"><use href="#lv"/></svg></div>
-</section>
-
-<section class="uc" id="neler">
-  <div class="ic">
-    <div><h2>Gelişim</h2><p>Kişisel ve sosyal becerileri güçlendiren, kendini daha iyi ifade etmeni sağlayan buluşmalar.</p></div>
-    <div><h2>Tanışma</h2><p>Farklı bölümlerden gençleri birbiriyle ve farklı alanlardan profesyonellerle bir araya getiren etkinlikler.</p></div>
-    <div><h2>Toplumsal fayda</h2><p>Farkındalığa ve sosyal sorumluluğa katkı sunan çalışmalar.</p></div>
+<section class="sahne" id="ust">
+  <div class="sabit">
+    <canvas aria-hidden="true"></canvas>
+    <div class="yer" aria-hidden="true"><svg viewBox="80 76 780 636"><use href="#lv-harf" class="harf" x="80" y="76" width="780" height="636"/><use href="#lv-yazi" class="yay-yazi" x="80" y="76" width="780" height="636"/></svg></div>
+    <div class="yazi">
+      <h1><span>Kendini keşfet.</span> <span>Çevreni genişlet.</span> <span>Geleceği tasarla.</span></h1>
+      <div class="adimlar">
+        <p>LİVA, Antalya’daki gençleri farklı alanlardan öncü isimlerle buluşturan bir gençlik platformu.</p>
+        <p>Farklı bölümlerden gençleri birbiriyle ve farklı alanlardan profesyonellerle bir araya getiriyoruz.</p>
+        <p>Kişisel ve sosyal becerileri güçlendiren, toplumsal farkındalığa katkı sunan etkinlikler düzenliyoruz.</p>
+      </div>
+      <p class="eylem"><a href="#katil" class="dugme buyuk">Bize katıl</a><a href="#etkinlikler" class="baglanti">Etkinlikleri gör</a></p>
+    </div>
   </div>
 </section>
 
@@ -182,7 +183,7 @@
 
 <footer class="alt">
   <div class="ic">
-    <svg class="dev" role="img" aria-label="LİVA Gençlik"><use href="#lv"/></svg>
+    <div class="dev"><svg viewBox="0 0 780 636" role="img" aria-label="LİVA Gençlik"><use href="#lv"/></svg><a href="#katil" aria-label="Katıl: katılım formuna git">Katıl</a></div>
     <div class="alt-bag">
       <a href="https://www.instagram.com/livagenclik/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.linkedin.com/company/liva-people" target="_blank" rel="noopener">LinkedIn</a>
@@ -196,6 +197,7 @@
   </div>
 </footer>
 
+<script src="nokta.js" defer></script>
 <script src="site.js" defer></script>
 </body>
 </html>

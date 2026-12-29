@@ -115,7 +115,6 @@ summary::after{content:"";flex:none;width:.95rem;height:.95rem;background:linear
 /* alt */
 .alt{background:var(--turuncu);color:var(--krem);padding-block:clamp(4rem,8vw,7rem) 2rem}
 .alt .ic{display:grid;gap:2rem}
-.dev{width:min(62vw,21rem);aspect-ratio:780/636;fill:var(--krem)}
 .alt-bag{display:flex;flex-wrap:wrap;gap:.25rem 2rem}
 .alt-bag a{display:inline-flex;align-items:center;min-height:2.75rem;font:600 1.4rem var(--baslik);text-decoration:none}
 .alt-bag a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
@@ -158,20 +157,10 @@ summary::after{content:"";flex:none;width:.95rem;height:.95rem;background:linear
 }
 
 /* ---------- sade sürüm ---------- */
-h1,.etkinlik h2,.katil h2,.sorular h2,.uc h2{color:var(--turuncu)}
-.acilis{display:grid;padding-top:4.75rem}
-.yazi{padding:2rem var(--kenar) 2.5rem}
-.yazi h1{font-size:clamp(2.9rem,1.9rem + 3.7vw,5.9rem);line-height:.95;letter-spacing:-.04em}
-.yazi p:not(.eylem){margin-top:1.25rem;max-width:28rem;font-size:1.125rem}
-.yazi .eylem{margin-top:1.75rem}
-.cizim{background:var(--turuncu);display:grid;place-items:center;padding:3rem 1.5rem}
-.cizim svg{width:min(78%,32rem);height:auto;display:block;fill:var(--krem)}
-.uc{padding-block:clamp(6.75rem,10vw,9rem) clamp(4rem,8vw,7rem)}
+h1,.etkinlik h2,.katil h2,.sorular h2{color:var(--turuncu)}
 .sonuc:focus-visible{outline:none}
-.uc .ic{display:grid;gap:2.25rem}
-.uc h2{font-size:clamp(2rem,1.5rem + 1.5vw,2.9rem)}
-.uc p{margin-top:.7rem;max-width:22rem;font-size:1.0625rem}
-.ornek{padding-block:0 clamp(2rem,4vw,3.5rem)}
+.ornek{padding-block:clamp(4.5rem,9vw,8rem) clamp(2rem,4vw,3.5rem)}
+.biz blockquote footer a{display:inline-block;padding-block:.65rem}
 .ornek p{margin-top:1rem;max-width:36rem;font-size:1.0625rem}
 .etkinlik h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.5rem)}
 .konuk-ac{grid-column:1/-1}
@@ -185,11 +174,60 @@ h1,.etkinlik h2,.katil h2,.sorular h2,.uc h2{color:var(--turuncu)}
 .biz .giris p{font-weight:500}
 .biz :focus-visible,.alt :focus-visible{outline-color:#120a04}
 @media (min-width:48rem){
-  .uc .ic{grid-template-columns:repeat(3,1fr)}
   .konuklar{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:62rem){
-  .acilis{grid-template-columns:1fr 1fr;min-height:min(100svh,60rem)}
-  .yazi{align-self:center;padding-left:max(var(--kenar),calc((100vw - 84rem)/2));padding-right:2rem}
   .konuklar{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---------- nokta sahnesi ----------
+   Betik yoksa, hareket azaltılmışsa veya ekran çok basıksa düz açılış olarak durur. */
+.sahne{position:relative}
+.sabit{position:relative;display:grid;gap:1.5rem;padding:6.25rem var(--kenar) 2.5rem;overflow:clip}
+.sabit canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.yer{position:relative;width:min(100%,20rem);margin-inline:auto}
+.yer svg{display:block;width:100%;height:auto;fill:var(--turuncu);overflow:visible}
+.yazi{position:relative}
+.yazi h1{font-size:clamp(2.1rem,.8rem + 7.6vw,4.5rem);line-height:.96;letter-spacing:-.04em}
+.yazi h1 span{display:block}
+.adimlar{margin-top:1.1rem;max-width:29rem;font-size:1.0625rem;display:grid;gap:.75rem}
+.yazi .eylem{margin-top:1.5rem}
+.hareketli{height:340vh;height:340svh}
+.hareketli .sabit{position:sticky;top:0;height:100vh;height:100svh;grid-template-rows:1fr auto;align-items:center}
+.hareketli canvas{display:block}
+.hareketli .harf{display:none}
+.hareketli .yer{width:min(100%,20rem,46svh)}
+.hareketli .yay-yazi{opacity:0;transition:opacity .3s}
+.hareketli .bitti .yay-yazi{opacity:1}
+.hareketli .bitti .yer svg{fill:var(--krem)}
+.hareketli h1 span{color:var(--murekkep);transition:color .25s}
+.hareketli h1 span.simdi{color:var(--turuncu)}
+.hareketli .adimlar{gap:0}
+.hareketli .adimlar p{grid-area:1/1;opacity:0;transition:opacity .25s}
+.hareketli .adimlar p.simdi{opacity:1}
+.hareketli .dolu .yazi{color:#120a04}
+.hareketli .dolu h1 span{color:#120a04}
+.hareketli .dolu h1 span.simdi{color:var(--krem)}
+.hareketli .dolu .adimlar{font-weight:500}
+.hareketli .dolu .dugme,.ust.dolu:not(.acik)>.dugme{background:#120a04;color:var(--krem)}
+.ust{transition:background .25s,color .25s}
+.ust.dolu{background:var(--turuncu)}
+.ust.dolu .logo svg{color:var(--krem)}
+.dolu :focus-visible{outline-color:#120a04}
+
+/* alt logo: nokta katılım düğmesi */
+.dev{position:relative;width:min(100%,40rem);aspect-ratio:780/636}
+.dev svg{display:block;width:100%;height:100%;fill:var(--krem)}
+.dev a{position:absolute;left:82.7%;top:89%;width:14.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--krem);color:#120a04;display:grid;place-items:center;font:600 clamp(.875rem,.7rem + .8vw,1.25rem)/1 var(--metin);text-decoration:none;transition:background .2s,color .2s}
+.dev a:hover{background:#120a04;color:var(--krem)}
+@media (min-width:62rem){
+  .sabit,.hareketli .sabit{grid-template-columns:1.12fr 1fr;grid-template-rows:none;gap:3rem;align-items:center;min-height:min(100svh,60rem);padding-block:6rem 3rem;padding-inline:max(var(--kenar),calc((100vw - 84rem)/2))}
+  .yer,.hareketli .yer{order:2;width:min(100%,82svh)}
+}
+@media (min-width:62rem){.yazi h1{font-size:clamp(2.75rem,1.6rem + 4.1vw,6rem)}}
+@media (max-width:61.99rem) and (max-height:44rem){
+  .hareketli .sabit{padding-block:5rem 1.25rem;gap:.75rem}
+  .hareketli .yer{width:min(100%,28svh)}
+  .hareketli .adimlar{font-size:1rem;margin-top:.8rem}
+  .hareketli .yazi .eylem{margin-top:1rem}
 }

@@ -47,16 +47,4 @@
   });
   $("#kopyala").addEventListener("click", kopyala);
   $("#duzenle").addEventListener("click", () => { sonuc.hidden = true; form.hidden = false; ad.focus(); });
-
-  /* Yayın ortamı sayfayı yenilerse yazılan korunur; başka yerde etkisizdir. */
-  const canli = window.claude && window.claude.hot;
-  if (canli && canli.snapshot) {
-    canli.snapshot(() => ({ ad: ad.value, okul: okul.value, not: not.value, neden: form.neden.value }));
-    const geri = (d) => {
-      if (!d) return;
-      ad.value = d.ad || ""; okul.value = d.okul || ""; not.value = d.not || "";
-      [...form.neden].forEach((r) => { if (r.value === d.neden) r.checked = true; });
-    };
-    canli.ready ? canli.ready(geri) : geri(canli.data);
-  }
 })();
